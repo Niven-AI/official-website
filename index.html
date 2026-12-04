@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niven AI — Intelligence, sharpened.</title>
+    <meta name="description"
+        content="Niven AI is a self-hosted, multi-agent AI platform for private, persistent AI companions and specialized workers. Intelligence, sharpened.">
+    <meta name="theme-color" content="#02060b">
+    <link rel="canonical" href="https://niven-ai.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niven AI">
+    <meta property="og:title" content="Niven AI — Intelligence, sharpened.">
+    <meta property="og:description"
+        content="Niven AI is a self-hosted, multi-agent AI platform for private, persistent AI companions and specialized workers.">
+    <meta property="og:url" content="https://niven-ai.com/">
+    <meta property="og:image" content="https://niven-ai.com/logo.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Niven AI emblem">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Niven AI — Intelligence, sharpened.">
+    <meta name="twitter:description"
+        content="Niven AI is a self-hosted, multi-agent AI platform for private, persistent AI companions and specialized workers.">
+    <meta name="twitter:image" content="https://niven-ai.com/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Niven AI",
+                "url": "https://niven-ai.com/",
+                "description": "Niven AI is a self-hosted, multi-agent AI platform for private, persistent AI companions and specialized workers.",
+                "creator": {
+                    "@type": "Person",
+                    "name": "Gyengus",
+                    "url": "https://gyengus.hu/"
+                }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Niven AI",
+                "url": "https://niven-ai.com/",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Cross-platform",
+                "description": "Self-hosted, multi-agent AI platform for private, persistent AI companions and specialized workers.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Gyengus",
+                    "url": "https://gyengus.hu/"
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --color-bg: #02060b;
+
+            --color-accent-light: #a7f3d0;
+            --color-accent-mid: #34d399;
+            --color-accent: #10b981;
+            --color-accent-glow-low: rgba(16, 185, 129, 0.2);
+            --color-accent-glow-high: rgba(16, 185, 129, 0.5);
+            --color-accent-value: rgba(16, 185, 129, 0.9);
+
+            --color-text-primary: #ffffff;
+            --color-text-muted: rgba(255, 255, 255, 0.5);
+            --color-text-subtle: rgba(255, 255, 255, 0.4);
+
+            --color-border: rgba(255, 255, 255, 0.1);
+
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --duration-breathe-fast: 5s;
+            --duration-breathe-slow: 8s;
+            --duration-transition: 0.3s;
+            --easing-default: ease-in-out;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .logo-img {
+            width: 85%;
+            max-width: 480px;
+            height: auto;
+            display: block;
+            mask-image: radial-gradient(circle, black 65%, transparent 98%);
+            -webkit-mask-image: radial-gradient(circle, black 65%, transparent 98%);
+            transition: width var(--duration-transition) var(--easing-default);
+            animation: breathingGlow var(--duration-breathe-fast) var(--easing-default) infinite;
+        }
+
+        .brand-name {
+            font-weight: 200;
+            font-size: clamp(2.2rem, 10vw, 4rem);
+            letter-spacing: 0.25em;
+            margin: -20px 0 0;
+            text-align: center;
+
+            background: linear-gradient(
+                to right,
+                var(--color-accent-light) 0%,
+                var(--color-accent-mid) 50%,
+                var(--color-accent) 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+
+            filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4));
+            opacity: 0.95;
+        }
+
+        .tagline {
+            font-family: var(--font-sans);
+            font-weight: 200;
+            font-size: clamp(0.8rem, 3vw, 1.1rem);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--color-text-subtle);
+            margin: 15px 0 0;
+            animation: breathingGlow var(--duration-breathe-slow) var(--easing-default) infinite;
+        }
+
+        footer {
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            border-top: 1px solid var(--color-border);
+
+            color: var(--color-text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        footer .status {
+            color: var(--color-accent-value);
+        }
+
+        footer a {
+            color: var(--color-accent-value);
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity var(--duration-transition) var(--easing-default);
+        }
+
+        footer a:hover {
+            opacity: 1;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        footer a:focus-visible {
+            opacity: 1;
+            outline: 2px solid var(--color-accent);
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        @keyframes breathingGlow {
+            0% {
+                filter: drop-shadow(0 0 15px var(--color-accent-glow-low));
+                transform: scale(1);
+                opacity: 0.85;
+            }
+
+            50% {
+                filter: drop-shadow(0 0 35px var(--color-accent-glow-high));
+                transform: scale(1.01);
+                opacity: 1;
+            }
+
+            100% {
+                filter: drop-shadow(0 0 15px var(--color-accent-glow-low));
+                transform: scale(1);
+                opacity: 0.85;
+            }
+        }
+
+        @media (max-width: 767px) {
+            footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+                font-size: 0.65rem;
+                text-align: center;
+            }
+
+            .brand-name {
+                letter-spacing: 0.15em;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo-img,
+            .tagline {
+                animation: none;
+                opacity: 0.95;
+                filter: drop-shadow(0 0 15px var(--color-accent-glow-low));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main-container">
+        <img src="logo.png" alt="Niven AI Symbol" class="logo-img" width="512" height="512" fetchpriority="high">
+        <h1 class="brand-name">Niven AI</h1>
+        <p class="tagline">Intelligence, sharpened.</p>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Niven AI &middot; Created by <a
+                href="https://gyengus.hu/?utm_source=niven-ai.com&amp;utm_medium=referral&amp;utm_campaign=footer"
+                target="_blank" rel="author noopener">Gyengus</a></div>
+        <div class="status">Coming soon</div>
+    </footer>
+</body>
+
+</html>

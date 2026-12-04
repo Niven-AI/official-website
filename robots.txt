@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://niven-ai.com/sitemap.xml
+

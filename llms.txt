@@ -1,0 +1,17 @@
+# Niven AI
+
+> Niven AI is a self-hosted, multi-agent AI platform for private, persistent AI companions and specialized task workers. Intelligence, sharpened.
+
+Niven AI is currently in active development (coming soon). It is designed around a multi-agent architecture where multiple isolated agent personas coexist within a single installation while sharing underlying tools, vector memory, and execution infrastructure.
+
+## Core Concepts
+
+- **Companions (Main Agents):** Persistent AI personas with individual identities, isolated conversation memories, workspaces, and communication channels.
+- **Workers (Sub-Agents):** Specialized, task-oriented agents that handle focused tasks independently without carrying companion persona state.
+- **Self-Hosted & Private:** Built to run on your own hardware with full control over personas, data, and workflows.
+
+## Links
+
+- [Official Website](https://niven-ai.com/): Landing page for Niven AI.
+- [Creator — Gyengus](https://gyengus.hu/): Personal website of the creator of Niven AI.
+
