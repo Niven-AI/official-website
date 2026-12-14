@@ -26,10 +26,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
+      - name: Stage site files
+        run: |
+          mkdir _site
+          cp index.html styles.css consent.js CNAME robots.txt sitemap.xml llms.txt _site/
+          cp favicon-32.png favicon.png logo.png _site/
+          cp -r fonts _site/fonts
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: '.'
+          path: '_site'
 
   deploy:
     environment:

@@ -6,7 +6,7 @@ Static landing page for [niven-ai.com](https://niven-ai.com/), the official webs
 
 - **Zero build step:** Plain semantic HTML, CSS, and vanilla JavaScript.
 - **Self-hosted typography:** Local `.woff2` subsets for Inter and JetBrains Mono in `fonts/` (no external font requests).
-- **Privacy-first analytics:** Google Analytics (`G-B6EYJM335Y`) integrated with Google Consent Mode v2 (`denied` by default) and an accessible cookie consent banner.
+- **Privacy-first analytics:** Google tag (`G-B6EYJM335Y`, loaded via the `gtm.js` endpoint) integrated with Google Consent Mode v2 (`denied` by default). Accepting the banner grants `analytics_storage` only; `ad_storage`, `ad_user_data`, and `ad_personalization` remain `denied`. The choice is stored in `localStorage` for 12 months (legacy plain values are still honoured). There is no separate privacy-policy page; the banner text is the only user-facing privacy notice.
 - **SEO & discoverability:** Open Graph and Twitter Card metadata, Schema.org JSON-LD (`WebSite` + `SoftwareApplication`), `robots.txt`, `sitemap.xml`, and `llms.txt`.
 
 ## Project Structure
@@ -47,5 +47,5 @@ Then open `http://localhost:8000` in your browser.
 
 ## Deployment
 
-The site is automatically deployed to **GitHub Pages** via `.github/workflows/deploy.yml` on every push to `main` or `master`, and can also be triggered manually via `workflow_dispatch`.
+The site is automatically deployed to **GitHub Pages** via `.github/workflows/deploy.yml` on every push to `main` or `master`, and can also be triggered manually via `workflow_dispatch`. The workflow stages only the site files (`index.html`, `styles.css`, `consent.js`, fonts, images, `robots.txt`, `sitemap.xml`, `llms.txt`, `CNAME`) into the Pages artifact, so repository documentation (`README.md`, `AGENTS.md`, `.github/`) is not published.
 

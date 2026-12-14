@@ -26,7 +26,7 @@ Guidelines and technical context for agents working on the Niven AI official web
 ## Key Constraints
 
 - **Self-hosted fonts only:** Keep all font files locally in `fonts/` as `.woff2`. Do not add external Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) links.
-- **Consent Mode v2 ordering:** `consent.js` must remain a synchronous `<script src="consent.js"></script>` directly before `<script async src="https://www.googletagmanager.com/gtm.js?id=G-B6EYJM335Y"></script>` so default `denied` consent flags execute before Google Tag initializes. Keep the footer `Cookies` button functional so users can revisit their choice at any time.
+- **Consent Mode v2 ordering:** `consent.js` must remain a synchronous `<script src="consent.js"></script>` directly before `<script async src="https://www.googletagmanager.com/gtm.js?id=G-B6EYJM335Y"></script>` so default `denied` consent flags execute before Google Tag initializes. Keep the footer `Cookies` button functional so users can revisit their choice at any time. Accept/Decline updates `analytics_storage` only — `ad_*` flags stay `denied` (see `README.md`). The site is a standalone repository: the `../ux-design/STYLEGUIDE.md` reference above is workspace-relative and does not resolve inside this repo alone.
 - **Public content hygiene:** Do not expose personal email addresses, placeholder links, or links to private/empty repositories. Remember that files in the repository root are published to GitHub Pages.
 - **SEO & AI discovery files:** Keep `<meta>`, Open Graph, Twitter Card, Schema.org JSON-LD in `index.html`, `robots.txt`, `sitemap.xml`, and `llms.txt` consistent whenever pages or descriptions change.
 

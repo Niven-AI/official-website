@@ -6,17 +6,38 @@
         window.dataLayer.push(arguments);
     };
 
+    const CONSENT_TTL_MS = 12 * 30 * 24 * 60 * 60 * 1000; // 12 months
+
     function getStoredConsent() {
+        let raw;
         try {
-            return localStorage.getItem(STORAGE_KEY);
+            raw = localStorage.getItem(STORAGE_KEY);
         } catch (e) {
             return null;
         }
+        if (!raw) {
+            return null;
+        }
+        // Legacy plain values ('granted' / 'denied') remain valid.
+        if (raw === 'granted' || raw === 'denied') {
+            return raw;
+        }
+        try {
+            const parsed = JSON.parse(raw);
+            if ((parsed.value === 'granted' || parsed.value === 'denied') &&
+                typeof parsed.ts === 'number' &&
+                Date.now() - parsed.ts < CONSENT_TTL_MS) {
+                return parsed.value;
+            }
+        } catch (e) {
+            // Unknown/corrupt value: treat as "no choice yet"
+        }
+        return null;
     }
 
     function saveConsent(value) {
         try {
-            localStorage.setItem(STORAGE_KEY, value);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ value: value, ts: Date.now() }));
         } catch (e) {
             // Storage may be unavailable in restricted browsing contexts
         }
@@ -59,6 +80,7 @@
 
         if (!initialConsent) {
             banner.hidden = false;
+            declineBtn.focus();
         }
 
         acceptBtn.addEventListener('click', function () {
