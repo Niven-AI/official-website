@@ -6,7 +6,7 @@ Static landing page for [niven-ai.com](https://niven-ai.com/), the official webs
 
 - **Zero build step:** Plain semantic HTML, CSS, and vanilla JavaScript.
 - **Self-hosted typography:** Local `.woff2` subsets for Inter and JetBrains Mono in `fonts/` (no external font requests).
-- **Privacy-first analytics:** Google tag (`G-B6EYJM335Y`, loaded via the `gtm.js` endpoint) integrated with Google Consent Mode v2 (`denied` by default). Accepting the banner grants `analytics_storage` only; `ad_storage`, `ad_user_data`, and `ad_personalization` remain `denied`. The choice is stored in `localStorage` for 12 months (legacy plain values are still honoured). There is no separate privacy-policy page; the banner text is the only user-facing privacy notice.
+- **Privacy-first analytics:** Google tag (`G-B6EYJM335Y`, loaded via the `gtm.js` endpoint) integrated with Google Consent Mode v2 (`denied` by default). Accepting the banner grants `analytics_storage` only; `ad_storage`, `ad_user_data`, and `ad_personalization` remain `denied`. The choice is stored in `localStorage` for 12 months (legacy plain values are still honoured). Details are in the [Privacy Notice](https://niven-ai.com/privacy.html) (`privacy.html`), linked from the banner and footer.
 - **SEO & discoverability:** Open Graph and Twitter Card metadata, Schema.org JSON-LD (`WebSite` + `SoftwareApplication`), `robots.txt`, `sitemap.xml`, and `llms.txt`.
 
 ## Project Structure
@@ -28,6 +28,7 @@ Static landing page for [niven-ai.com](https://niven-ai.com/), the official webs
 ├── favicon-32.png              # 32x32 browser favicon
 ├── favicon.png                 # 512x512 favicon and Apple touch icon
 ├── index.html                  # Main landing page
+├── privacy.html                # Privacy notice (analytics/consent details)
 ├── llms.txt                    # AI/LLM discovery summary (llmstxt.org format)
 ├── logo.png                    # 512x512 hero emblem
 ├── robots.txt                  # Search crawler rules

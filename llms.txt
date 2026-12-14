@@ -13,5 +13,6 @@ Niven AI is currently in active development (coming soon). It is designed around
 ## Links
 
 - [Official Website](https://niven-ai.com/): Landing page for Niven AI.
+- [Privacy Notice](https://niven-ai.com/privacy.html): What analytics data is collected, how consent works, and how to withdraw it.
 - [Creator — Gyengus](https://gyengus.hu/): Personal website of the creator of Niven AI.
 
